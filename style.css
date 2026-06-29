@@ -1,0 +1,791 @@
+/* ===== 기본 리셋 & CSS 변수 ===== */
+:root {
+    --bg: #f0f4f8;
+    --surface: #ffffff;
+    --text: #1a202c;
+    --text-dim: #64748b;
+    --accent: #6366f1;
+    --accent-light: #818cf8;
+    --accent-bg: rgba(99, 102, 241, 0.08);
+    --accent-glow: rgba(99, 102, 241, 0.25);
+    --green: #10b981;
+    --radius: 20px;
+    --radius-sm: 14px;
+    --radius-xs: 10px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 30px rgba(0,0,0,0.06);
+    --shadow-lg: 0 20px 60px rgba(0,0,0,0.08);
+    --font: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===== 오로라 배경 ===== */
+.aurora {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.aurora-layer {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    animation: auroraFloat 12s ease-in-out infinite alternate;
+}
+
+.aurora-1 {
+    width: 60vw;
+    height: 60vw;
+    top: -20%;
+    left: -15%;
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.4), transparent 70%);
+    animation-duration: 14s;
+}
+
+.aurora-2 {
+    width: 50vw;
+    height: 50vw;
+    bottom: -10%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.35), transparent 70%);
+    animation-duration: 10s;
+    animation-delay: -3s;
+}
+
+.aurora-3 {
+    width: 40vw;
+    height: 40vw;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.2), transparent 70%);
+    animation-duration: 16s;
+    animation-delay: -7s;
+}
+
+@keyframes auroraFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -20px) scale(1.1); }
+    100% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+/* ===== 파티클 ===== */
+.particles {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particleFade 6s ease-in-out infinite;
+}
+
+@keyframes particleFade {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+    50% { opacity: 0.6; transform: translateY(-40px) scale(1); }
+}
+
+/* ===== 메인 앱 레이아웃 ===== */
+.app {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== 페이지 전환 시스템 ===== */
+.page {
+    position: absolute;
+    width: 100%;
+    max-width: 440px;
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+    pointer-events: none;
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+.page.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+    position: relative;
+}
+
+.page.exit {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.97);
+}
+
+/* ===== 명함 카드 ===== */
+.card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid rgba(99, 102, 241, 0.12);
+}
+
+.chip--glow {
+    animation: chipGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes chipGlow {
+    0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+    100% { box-shadow: 0 0 16px 2px var(--accent-glow); }
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+/* 프로필 아바타 */
+.card__profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.avatar {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 6px;
+}
+
+.avatar__ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        var(--accent),
+        var(--green),
+        #fbbf24,
+        var(--accent-light),
+        var(--accent)
+    );
+    animation: ringRotate 4s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes ringRotate {
+    to { transform: rotate(360deg); }
+}
+
+.avatar__ring::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--bg);
+}
+
+.avatar__img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.card__name {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+.card__name-en {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: lowercase;
+}
+
+.card__role {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: 50px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.role-icon {
+    font-size: 1rem;
+}
+
+.card__bio {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    text-align: center;
+    line-height: 1.6;
+    max-width: 300px;
+    margin-top: 4px;
+}
+
+/* 연락처 칩 */
+.card__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-chip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--text);
+    transition: all var(--transition);
+}
+
+.contact-chip:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(99, 102, 241, 0.15);
+}
+
+.contact-chip__icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.contact-chip__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.contact-chip__label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-chip__value {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 소셜 링크 */
+.card__socials {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition);
+}
+
+.social-pill i {
+    font-size: 0.9rem;
+}
+
+.social-pill:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+/* CTA 버튼 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn--primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    color: white;
+    box-shadow: 0 6px 24px var(--accent-glow);
+}
+
+.btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(99, 102, 241, 0.35);
+}
+
+.btn--primary:active {
+    transform: translateY(0);
+}
+
+.btn--primary i {
+    transition: transform 0.3s ease;
+}
+
+.btn--primary:hover i {
+    transform: translateX(4px);
+}
+
+/* ===== 이력서 카드 ===== */
+.resume {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: calc(100vh - 40px);
+}
+
+.resume__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--text-dim);
+    font-family: var(--font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-back:hover {
+    background: white;
+    color: var(--text);
+    transform: translateX(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-back i {
+    transition: transform 0.3s ease;
+}
+
+.btn-back:hover i {
+    transform: translateX(-3px);
+}
+
+/* 이력서 타이틀 */
+.resume__title h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.resume__title .dim {
+    color: var(--text-dim);
+    font-weight: 400;
+}
+
+.resume__subtitle {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+/* 이력서 본문 스크롤 */
+.resume__body {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.resume__body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.resume__body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.resume__body::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+}
+
+.resume__body::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-light);
+}
+
+/* 섹션 */
+.section {
+    margin-bottom: 24px;
+}
+
+.section:last-child {
+    margin-bottom: 8px;
+}
+
+.section__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent-bg);
+}
+
+.section__title i {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+/* 스킬 그리드 */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.skill-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    border-radius: var(--radius-xs);
+    transition: all var(--transition);
+}
+
+.skill-card:hover {
+    background: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.skill-card__icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.skill-card__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-card__info h4 {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 스킬 바 */
+.skill-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-bar__fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: 10px;
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 타임라인 */
+.timeline {
+    position: relative;
+    padding-left: 20px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-bg), rgba(99, 102, 241, 0.02));
+    border-radius: 2px;
+}
+
+.timeline__item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline__item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline__dot {
+    position: absolute;
+    left: -18px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid white;
+    box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.timeline__content {
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    border-radius: var(--radius-xs);
+    transition: all var(--transition);
+}
+
+.timeline__content:hover {
+    background: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.timeline__date {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.timeline__heading {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.timeline__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.timeline__list li {
+    position: relative;
+    padding-left: 14px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+.timeline__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    opacity: 0.6;
+}
+
+/* ===== 모바일 반응형 ===== */
+@media (max-width: 480px) {
+    .app {
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 12px;
+    }
+
+    .page {
+        max-width: 100%;
+    }
+
+    .card, .resume {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .resume {
+        max-height: calc(100vh - 24px);
+    }
+
+    .avatar {
+        width: 90px;
+        height: 90px;
+    }
+
+    .card__name {
+        font-size: 1.5rem;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card__socials {
+        flex-wrap: wrap;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .app {
+        padding: 16px;
+    }
+}
+
+/* ===== 로딩 페이드인 ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card > *, .resume > * {
+    animation: fadeInUp 0.5s ease both;
+}
+
+.card > *:nth-child(1) { animation-delay: 0.05s; }
+.card > *:nth-child(2) { animation-delay: 0.1s; }
+.card > *:nth-child(3) { animation-delay: 0.15s; }
+.card > *:nth-child(4) { animation-delay: 0.2s; }
+.card > *:nth-child(5) { animation-delay: 0.25s; }
+.card > *:nth-child(6) { animation-delay: 0.3s; }

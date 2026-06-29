@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="심송이 - AI 사무자동화 전문가 디지털 명함 및 이력서. 스마트한 업무 환경을 만듭니다.">
+    <meta name="author" content="심송이">
+    <title>심송이 | AI 사무자동화 전문가</title>
+
+    <!-- ===== Open Graph (OG) 메타태그 ===== -->
+    <!-- 카카오톡, 페이스북, 디스코드 등에서 링크 공유 시 미리보기에 표시됩니다 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="심송이 | AI 사무자동화 전문가">
+    <meta property="og:description" content="경험에 AI를 더해, 더 스마트한 사무 환경을 만듭니다. 디지털 명함 & 이력서를 확인해보세요.">
+    <!-- TIP: 배포 후 아래 URL을 실제 배포 주소로 바꿔주세요 (예: https://my-resume.netlify.app) -->
+    <meta property="og:url" content="https://your-site-url.netlify.app">
+    <meta property="og:image" content="https://your-site-url.netlify.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="심송이 디지털 명함">
+
+    <!-- ===== Twitter Card 메타태그 ===== -->
+    <!-- 트위터(X)에서 링크 공유 시 큰 이미지 미리보기로 표시됩니다 -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="심송이 | AI 사무자동화 전문가">
+    <meta name="twitter:description" content="경험에 AI를 더해, 더 스마트한 사무 환경을 만듭니다. 디지털 명함 & 이력서를 확인해보세요.">
+    <meta name="twitter:image" content="https://your-site-url.netlify.app/og-image.png">
+
+    <!-- 폰트 및 아이콘 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 오로라 배경 효과 -->
+    <div class="aurora">
+        <div class="aurora-layer aurora-1"></div>
+        <div class="aurora-layer aurora-2"></div>
+        <div class="aurora-layer aurora-3"></div>
+    </div>
+
+    <!-- 떠다니는 파티클 장식 -->
+    <div class="particles" id="particles"></div>
+
+    <main class="app" id="app">
+
+        <!-- ==================== 명함 페이지 ==================== -->
+        <section class="page page--card active" id="cardPage">
+            <div class="card">
+                <!-- 카드 상단 배지 -->
+                <div class="card__header">
+                    <span class="chip chip--glow">
+                        <i class="fa-solid fa-sparkles"></i> Digital Card
+                    </span>
+                    <span class="status-dot"></span>
+                </div>
+
+                <!-- 프로필 영역 -->
+                <div class="card__profile">
+                    <div class="avatar">
+                        <div class="avatar__ring"></div>
+                        <img src="profile.jpg" alt="심송이 프로필" class="avatar__img" id="avatarImg">
+                    </div>
+                    <h1 class="card__name" id="typingName">심송이</h1>
+                    <p class="card__name-en">simsongyi</p>
+                    <p class="card__role">
+                        <span class="role-icon">🤖</span>
+                        AI 사무자동화 전문가
+                    </p>
+                    <p class="card__bio">경험에 AI를 더해, 더 스마트한 사무 환경을 만듭니다</p>
+                </div>
+
+                <!-- 연락처 카드 그리드 -->
+                <div class="card__contacts">
+                    <a href="mailto:simssong2@gmail.com" class="contact-chip">
+                        <div class="contact-chip__icon">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div class="contact-chip__text">
+                            <span class="contact-chip__label">Email</span>
+                            <span class="contact-chip__value">simssong2@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="tel:010-1234-5678" class="contact-chip">
+                        <div class="contact-chip__icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="contact-chip__text">
+                            <span class="contact-chip__label">Phone</span>
+                            <span class="contact-chip__value">010-1234-5678</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 소셜 링크 -->
+                <div class="card__socials">
+                    <a href="https://github.com" target="_blank" class="social-pill" title="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="social-pill" title="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://blog.naver.com" target="_blank" class="social-pill" title="Blog">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        <span>Blog</span>
+                    </a>
+                </div>
+
+                <!-- CTA 버튼 -->
+                <button class="btn btn--primary" id="toResumeBtn">
+                    <span>이력서 보기</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 이력서 페이지 ==================== -->
+        <section class="page page--resume" id="resumePage">
+            <div class="resume">
+                <!-- 이력서 헤더 -->
+                <div class="resume__header">
+                    <button class="btn-back" id="toCardBtn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>명함</span>
+                    </button>
+                    <span class="chip">RESUME</span>
+                </div>
+
+                <!-- 이력서 타이틀 -->
+                <div class="resume__title">
+                    <h2>심송이 <span class="dim">이력서</span></h2>
+                    <p class="resume__subtitle">경험과 꼼꼼함에 트렌디한 AI 업무 도구를 더해,<br>더 스마트하고 빠른 사무 환경을 만듭니다.</p>
+                </div>
+
+                <!-- 이력서 본문 스크롤 영역 -->
+                <div class="resume__body">
+
+                    <!-- 핵심 역량 -->
+                    <div class="section">
+                        <h3 class="section__title">
+                            <i class="fa-solid fa-bolt"></i> 핵심 역량
+                        </h3>
+                        <div class="skills-grid">
+                            <div class="skill-card">
+                                <div class="skill-card__icon">🤖</div>
+                                <div class="skill-card__info">
+                                    <h4>AI Prompt Engineering</h4>
+                                    <div class="skill-bar"><div class="skill-bar__fill" data-width="90"></div></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-card__icon">⚡</div>
+                                <div class="skill-card__info">
+                                    <h4>Office Automation</h4>
+                                    <div class="skill-bar"><div class="skill-bar__fill" data-width="85"></div></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-card__icon">🐍</div>
+                                <div class="skill-card__info">
+                                    <h4>Python Scripting</h4>
+                                    <div class="skill-bar"><div class="skill-bar__fill" data-width="75"></div></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-card__icon">☁️</div>
+                                <div class="skill-card__info">
+                                    <h4>Google Workspace API</h4>
+                                    <div class="skill-bar"><div class="skill-bar__fill" data-width="80"></div></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-card__icon">📊</div>
+                                <div class="skill-card__info">
+                                    <h4>Excel & Sheets 자동화</h4>
+                                    <div class="skill-bar"><div class="skill-bar__fill" data-width="88"></div></div>
+                                </div>
+                            </div>
+                            <div class="skill-card">
+                                <div class="skill-card__icon">🌐</div>
+                                <div class="skill-card__info">
+                                    <h4>HTML / CSS / JavaScript</h4>
+                                    <div class="skill-bar"><div class="skill-bar__fill" data-width="70"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 교육 & 프로젝트 -->
+                    <div class="section">
+                        <h3 class="section__title">
+                            <i class="fa-solid fa-graduation-cap"></i> 교육 & 프로젝트
+                        </h3>
+                        <div class="timeline">
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <div class="timeline__date">2026.01 — 2026.06</div>
+                                    <h4 class="timeline__heading">AI 활용 사무 자동화 코스 수료</h4>
+                                    <ul class="timeline__list">
+                                        <li>AI 에이전트와 Python을 활용한 업무 일괄 처리 및 양식 자동 작성</li>
+                                        <li>Google Workspace API 연동 — Gmail 발송 자동화, Sheets·Slides 파일 생성</li>
+                                        <li>TOML/JSON 파싱 및 주간업무보고서 등 정형 문서 자동 작성</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <div class="timeline__date">2026.06</div>
+                                    <h4 class="timeline__heading">반응형 디지털 명함 웹 포트폴리오 개발</h4>
+                                    <ul class="timeline__list">
+                                        <li>HTML/CSS/JS 기반의 인터랙티브 명함 & 이력서 디자인 및 배포</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 경력 사항 -->
+                    <div class="section">
+                        <h3 class="section__title">
+                            <i class="fa-solid fa-briefcase"></i> 경력
+                        </h3>
+                        <div class="timeline">
+                            <div class="timeline__item">
+                                <div class="timeline__dot"></div>
+                                <div class="timeline__content">
+                                    <div class="timeline__date">2019.03 — 2023.05</div>
+                                    <h4 class="timeline__heading">한양상사 · 경영지원본부 대리</h4>
+                                    <ul class="timeline__list">
+                                        <li>사내 행정 지원 및 문서 작성 관리 (월평균 50건 이상 정기 보고서)</li>
+                                        <li>일정 관리, 지출 결의서 검토 및 예산 조율 업무 수행</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
